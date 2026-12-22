@@ -52,6 +52,7 @@
   let queued = false;
   const sink = () => {
     queued = false;
+    document.documentElement.classList.toggle('below', scrollY > document.querySelector('.hero').offsetHeight - innerHeight * .5);
     const max = document.documentElement.scrollHeight - innerHeight;
     bit.style.transform = `translateY(${max > 0 ? scrollY / max * innerHeight - 26 : -26}px)`;
   };
@@ -59,6 +60,43 @@
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
   sink();
+
+  // JobPilot's rule, as in its tailor agent: a rewrite may not contain a new number
+  const nums = s => new Set(s.match(/\d+(?:\.\d+)?/g) || []);
+  const rewrite = $('rewrite'), verdict = $('verdict');
+  const judge = () => {
+    const real = nums($('orig').textContent), fake = [...nums(rewrite.value)].filter(n => !real.has(n));
+    verdict.className = `verdict ${fake.length ? 'no' : 'yes'}`;
+    verdict.textContent = fake.length ? `Rejected: ${fake.join(', ')} ${fake.length > 1 ? "aren't" : "isn't"} in the original` : 'Accepted: every number is real';
+  };
+  const tryIt = s => () => { rewrite.value = s; judge(); };
+  $('honest').addEventListener('click', tryIt('Optimised SQL to bring a 420-second batch job under 180 seconds.'));
+  $('lie').addEventListener('click', tryIt('Slashed batch-job runtime by 95%, from 420 to just 20 seconds.'));
+  rewrite.addEventListener('input', judge);
+  judge();
+
+  // Project cards lean towards the pointer
+  if (!calm.matches && matchMedia('(hover:hover)').matches) document.querySelectorAll('.work article').forEach(card => {
+    const soft = card.classList.contains('pilot') ? 3 : 9;
+    card.addEventListener('pointermove', e => {
+      const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      card.style.setProperty('--ry', `${(x - .5) * soft}deg`); card.style.setProperty('--rx', `${(.5 - y) * soft}deg`);
+      card.style.setProperty('--gx', `${x * 100}%`); card.style.setProperty('--gy', `${y * 100}%`);
+    });
+    card.addEventListener('pointerleave', () => { card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg'); });
+  });
+
+  // The 100 dots part around the pointer
+  const dots = [...$('dots').children];
+  if (!calm.matches) {
+    $('dots').addEventListener('pointermove', e => dots.forEach(d => {
+      const x = d.offsetLeft + d.offsetWidth / 2 - (e.clientX - $('dots').getBoundingClientRect().left);
+      const y = d.offsetTop + d.offsetHeight / 2 - (e.clientY - $('dots').getBoundingClientRect().top);
+      const r = Math.hypot(x, y) || 1, f = Math.max(0, 1 - r / 110);
+      d.style.transform = `translate(${x / r * f * 16}px,${y / r * f * 16}px) scale(${1 - f * .45})`;
+    }));
+    $('dots').addEventListener('pointerleave', () => dots.forEach(d => { d.style.transform = ''; }));
+  }
 
   // Copy email
   $('copy').addEventListener('click', async e => {

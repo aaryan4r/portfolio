@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Aaryan Sharma</title>
-<meta name="claude:search" content="Personal portfolio website of a software engineer, illustrated as a drill site: an oil derrick under an aqua sky with bright rock layers below, each holding a measured result. Visitors replay a batch job race, compare before and after figures, read career history and projects, and copy an email address.">
+<meta name="claude:search" content="Personal portfolio website of a software engineer, built as an interactive 3D drill site: scrolling or holding a button drills through a cutaway block of bright rock layers, and each layer releases a measured result. Visitors spin the scene, merge towers into one platform, replay a batch job race, try a resume checker, compare before and after figures, read career history and projects, and copy an email address.">
 <meta name="description" content="Aaryan Sharma, software engineer in Pune. Batch jobs cut from 420 to under 180 seconds, 20% more throughput, 38% higher buyer conversion.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#8fdcd6">
@@ -11,18 +11,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,500..900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>
+// Use the 3D version only where it will run and is welcome
+try { if (innerHeight > 520 && !matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('live'); } catch {}
+</script>
 </head>
 <body>
 <a class="skip" href="#impact">Skip to results</a>
 
 <header class="hero">
+<div class="stage">
   <div class="sky">
     <svg class="land" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
       <path fill="#74cbc8" d="M0 150C160 60 280 70 420 130S700 190 860 90s300-60 580 50v120H0Z"/>
       <path fill="#46aeb0" d="M0 210c200-70 380-60 560-10s360 30 520-30 260-20 360 20v70H0Z"/>
     </svg>
     <i class="sun" aria-hidden="true"></i>
+    <canvas id="earth" aria-hidden="true"></canvas>
     <nav aria-label="Main">
       <a class="name" href="#top">Aaryan Sharma</a>
       <span><a href="#impact">Impact</a><a href="#career">Career</a><a href="#projects">Projects</a><a href="#contact">Contact</a></span>
@@ -56,6 +63,9 @@
     </dl>
     <div class="bore" aria-hidden="true"><div class="string"><svg viewBox="0 0 60 54"><path d="M20 0h20v14H20z" fill="#e8fbf5"/><path d="M12 14h36l6 18-12 16-8-8-4 14-4-14-8 8L6 32Z" fill="#ffc845" stroke="#062f38" stroke-width="3" stroke-linejoin="round"/><path d="M22 16l-4 18M38 16l4 18" stroke="#062f38" stroke-width="3"/></svg></div></div>
   </div>
+  <div class="strike"><h2>Four layers down, and it's flowing.</h2><p>Here is how each result happened.</p><p class="go"><a class="btn" href="#impact">See the work</a></p></div>
+  <button class="btn" id="drill" type="button"><i aria-hidden="true"></i><span>Hold to drill</span></button>
+</div>
 </header>
 
 <main>
@@ -87,6 +97,12 @@
   <div class="wrap">
     <h2>One platform that 1,000+ clients can join</h2>
     <p class="lead">Single-tenant software means another copy to run for every customer. I built control-plane and data-plane support for the move to one shared, multi-tenant service.</p>
+    <div class="merge">
+      <canvas id="platform" aria-hidden="true"></canvas>
+      <p id="mergeword">Every client runs a separate stack</p>
+      <label for="merge"><span>Single-tenant</span><input id="merge" type="range" min="0" max="100" value="0" aria-label="Move from single-tenant to multi-tenant"><span>Multi-tenant</span></label>
+      <ul><li><b class="k1">Tenants</b> each client's own space</li><li><b class="k2">Control plane</b> onboarding, access, tenant lifecycle</li><li><b class="k3">Data plane</b> API traffic, authentication, rate limits</li></ul>
+    </div>
     <div class="planes">
       <figure>
         <figcaption>Before: a stack for each client</figcaption>
@@ -134,12 +150,15 @@
   <div class="wrap">
     <h2>My career as a core sample</h2>
     <p class="lead">As in any core, the newest layer is on top.</p>
+    <div class="corewrap">
+    <div class="corebox" aria-hidden="true"><canvas id="corecan"></canvas></div>
     <ol class="core">
       <li class="c1"><div><h3>Wolters Kluwer</h3><p class="when">Associate Product Software Developer, Apr 2025 to present</p><p>Multi-tenant SaaS, REST APIs, .NET 8 microservices, performance work and release automation. Second place in the company's Code Games hackathon, two contests in a row.</p></div></li>
       <li class="c2"><div><h3>CDAC Pune</h3><p class="when">Postgraduate Diploma in Advanced Computing, 2024</p><p>The switch to full-time software engineering. Graduated with 78%, Division I.</p></div></li>
       <li class="c3"><div><h3>IndiaMART InterMESH</h3><p class="when">Data Analyst, Category, Oct 2022 to mid-2024</p><p>SQL, Power BI and OCR work on seller onboarding, buyer conversion and catalogue data.</p></div></li>
       <li class="c4"><div><h3>Parul University</h3><p class="when">B.Tech in Petroleum Engineering, 2022</p><p>The bedrock: 87.7%, Division I, and a habit of asking what is happening below the surface.</p></div></li>
     </ol>
+    </div>
     <dl class="tally ranks">
       <div><dd>2nd, twice</dd><dt>Wolters Kluwer Code Games hackathon</dt></div>
       <div><dd>2,455</dd><dt>global rank among 10,000+ in CodeChef Starters 22</dt></div>
@@ -152,12 +171,30 @@
   <div class="wrap">
     <h2>Things I've built</h2>
     <div class="work">
+      <article class="pilot">
+        <div>
+          <h3>JobPilot</h3>
+          <p>A pipeline of small agents that takes a job from posting to a filled-in application. It reads company job boards, tailors a résumé to each role, scores it out of 100 and sets aside any that don't score <b>above 85</b>. A person always presses Submit.</p>
+          <ol class="pipe"><li>Fetch</li><li>Analyse</li><li>Tailor</li><li>Score</li><li>Fill</li><li>You submit</li></ol>
+          <p>Plain code does everything it can first, so a job it has already seen costs no AI tokens at all.</p>
+          <p class="tech">Python, Claude API, Playwright, SQLite, Flask</p>
+        </div>
+        <div class="guard">
+          <h4>Try to make it lie</h4>
+          <p>JobPilot rejects any rewrite containing a number that wasn't in the original.</p>
+          <p class="orig" id="orig">Reduced batch-job runtime from 420 to under 180 seconds.</p>
+          <label for="rewrite">Your rewrite</label>
+          <textarea id="rewrite" rows="3">Optimised SQL to bring a 420-second batch job under 180 seconds.</textarea>
+          <div class="try"><button type="button" id="honest">Rephrase it</button><button type="button" id="lie">Exaggerate it</button></div>
+          <p class="verdict" id="verdict" role="status"></p>
+        </div>
+      </article>
       <article class="big">
         <svg viewBox="0 0 520 220" role="img" aria-label="Speech becoming a completed incident form"><rect width="520" height="220" fill="#5b1a4a"/><g id="voice" stroke="#ffc845" stroke-width="9" stroke-linecap="round"></g><path d="M262 110h38m-13-13 13 13-13 13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="334" y="26" width="150" height="194" fill="#fff"/><path d="M334 26h150v26H334z" fill="#ff6b4a"/><g fill="#d9f4ec"><path d="M350 68h118v22H350zM350 104h118v22H350zM350 140h118v44H350z"/></g><path d="M358 79h70M358 115h48M358 154h96M358 169h62" stroke="#062f38" stroke-width="5"/></svg>
         <div><h3>EHS Smart-Voice</h3><p>Speak a safety report in your own language and get validated form fields back. In prototype testing, reporting took <b>40 to 60% less time</b> with <b>30 to 40% fewer errors</b>.</p><p class="tech">.NET, React, Python, GPT, NLP</p></div>
       </article>
       <article class="big">
-        <svg viewBox="0 0 520 220" role="img" aria-label="Camera frame with a fire detected beside a storage tank"><rect width="520" height="220" fill="#0a3a44"/><path d="M0 172h520v48H0z" fill="#062f38"/><path d="M50 82h110v90H50z" fill="#46aeb0"/><path d="M126 82h34v90h-34z" fill="#2b8488"/><ellipse cx="105" cy="82" rx="55" ry="13" fill="#8fdcd6"/><path d="M160 130h142v12H160z" fill="#8fdcd6"/><path d="M302 60h34v112h-34z" fill="#2b8488"/><path d="M390 172c-34 0-42-30-22-54 4 12 10 14 13 12-4-26 8-42 24-52-2 24 30 36 22 68-4 16-16 26-37 26Z" fill="#ff6b4a"/><path d="M392 172c-16 0-20-16-8-30 6 8 8 2 10-8 10 10 18 22 13 30-3 5-8 8-15 8Z" fill="#ffc845"/><path d="M340 86V62h24M418 62h24v24M442 160v24h-24M364 184h-24v-24" fill="none" stroke="#fff" stroke-width="5"/><text x="340" y="48" fill="#fff" font-size="19" font-weight="700">Fire detected</text></svg>
+        <svg viewBox="0 0 520 220" role="img" aria-label="Camera frame with a fire detected beside a storage tank"><rect width="520" height="220" fill="#0a3a44"/><path d="M0 172h520v48H0z" fill="#062f38"/><path d="M50 82h110v90H50z" fill="#46aeb0"/><path d="M126 82h34v90h-34z" fill="#2b8488"/><ellipse cx="105" cy="82" rx="55" ry="13" fill="#8fdcd6"/><path d="M160 130h142v12H160z" fill="#8fdcd6"/><path d="M302 60h34v112h-34z" fill="#2b8488"/><g class="fire"><path d="M390 172c-34 0-42-30-22-54 4 12 10 14 13 12-4-26 8-42 24-52-2 24 30 36 22 68-4 16-16 26-37 26Z" fill="#ff6b4a"/><path d="M392 172c-16 0-20-16-8-30 6 8 8 2 10-8 10 10 18 22 13 30-3 5-8 8-15 8Z" fill="#ffc845"/></g><path class="aim" d="M340 86V62h24M418 62h24v24M442 160v24h-24M364 184h-24v-24" fill="none" stroke="#fff" stroke-width="5"/><text x="340" y="48" fill="#fff" font-size="19" font-weight="700">Fire detected</text></svg>
         <div><h3>WatchTowerAI for Industries</h3><p>Turns CCTV frames into incident records that someone can act on, covering <b>three hazards</b>: fire, leaks and smoke.</p><p class="tech">.NET, React, SQL, Azure, image processing</p></div>
       </article>
       <article>
@@ -192,5 +229,6 @@
 <footer class="ink"><div class="wrap"><span>Aaryan Sharma, Pune, India</span><a href="#top">Back to the surface</a></div></footer>
 <div class="rail" aria-hidden="true"><i id="bit"></i></div>
 <script src="script.js"></script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>
