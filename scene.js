@@ -202,6 +202,11 @@ function start(T) {
     drillBtn.addEventListener('contextmenu', e => e.preventDefault());
     ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, hold(false)));
 
+    // On upright screens the derrick starts below the intro, however tall that is
+    let sink = .33;
+    v.fit = () => { sink = Math.max(.33, (intro.offsetTop + intro.offsetHeight) / v.h - .26); };
+    document.fonts.ready.then(v.fit);
+
     v.tick = (dt, now) => {
       const { b, run } = range();
       if (holding) scrollBy({ top: run * .11 * dt, behavior: 'instant' });
@@ -276,7 +281,7 @@ function start(T) {
       const tilt = mix(mix(.2, .3, away), .2, gush) - my * .06, jolt = busy * .025 * away * (1 - gush);
       cam.position.set(Math.sin(yaw) * Math.cos(tilt) * far + (Math.random() - .5) * jolt, focus + Math.sin(tilt) * far + (Math.random() - .5) * jolt, Math.cos(yaw) * Math.cos(tilt) * far);
       cam.lookAt(0, focus, 0);
-      cam.setViewOffset(v.w, v.h, small ? 0 : -v.w * mix(.21, .245, away * (1 - gush)), small ? -v.h * mix(.33, .16, away) : 0, v.w, v.h);
+      cam.setViewOffset(v.w, v.h, small ? 0 : -v.w * mix(.21, .245, away * (1 - gush)), small ? -v.h * mix(sink, .16, away) : 0, v.w, v.h);
 
       // Words
       const s = p * 3.4, n = Math.min(2, Math.floor(s));
