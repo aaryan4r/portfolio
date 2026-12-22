@@ -85,11 +85,10 @@ a{color:inherit;text-underline-offset:.2em}
 h3 strong{display:block;font-size:clamp(56px,7vw,92px);line-height:.95;font-weight:900;font-stretch:115%}
 .petrol h3 strong{color:var(--sand)}
 .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:22px 0 18px}
-.flow.four{grid-template-columns:repeat(4,1fr)}
+.flow.ten{grid-template-columns:repeat(10,1fr)}
 .flow i{height:40px;border-radius:8px;background:var(--aqua)}
 .flow .hot{background:var(--sand)}
-.four .hot{background:var(--coral)}
-.flow .gone{background:none;border:2px dashed #ffffff80}
+.ten .hot{background:var(--coral)}
 
 .planes{margin-top:44px}
 .planes figure{display:flex;flex-direction:column;gap:18px}
